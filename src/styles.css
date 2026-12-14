@@ -1,0 +1,280 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f1ea;
+  color: #1d2321;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 16% 8%, rgba(255, 201, 71, 0.32), transparent 34rem),
+    radial-gradient(circle at 88% 18%, rgba(44, 117, 99, 0.18), transparent 30rem),
+    #f4f1ea;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button { cursor: pointer; }
+
+.app {
+  width: min(880px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 64px 0 56px;
+}
+
+.hero { margin-bottom: 28px; }
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #2c7563;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.6rem, 8vw, 5.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+}
+
+.intro {
+  max-width: 620px;
+  margin: 18px 0 0;
+  color: #5b6660;
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.painel {
+  border: 1px solid rgba(29, 35, 33, 0.12);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 24px 70px rgba(42, 55, 48, 0.13);
+  padding: clamp(18px, 4vw, 34px);
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px auto;
+  gap: 10px;
+}
+
+.formulario input,
+.edicao input {
+  min-width: 0;
+  border: 1px solid rgba(29, 35, 33, 0.18);
+  border-radius: 13px;
+  background: #fffdf8;
+  padding: 12px 14px;
+  outline: none;
+}
+
+.formulario select {
+  border: 1px solid rgba(29, 35, 33, 0.18);
+  border-radius: 13px;
+  background: #fffdf8;
+  padding: 12px;
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.edicao input:focus {
+  border-color: #2c7563;
+  box-shadow: 0 0 0 3px rgba(44, 117, 99, 0.16);
+}
+
+.formulario button,
+.edicao button[type="submit"] {
+  border: 0;
+  border-radius: 13px;
+  background: #1d2321;
+  color: #fffdf8;
+  font-weight: 750;
+  padding: 12px 18px;
+}
+
+.erro {
+  margin: 16px 0 0;
+  border-radius: 12px;
+  background: #ffe4df;
+  color: #8c271b;
+  padding: 11px 13px;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.filtro {
+  border: 1px solid rgba(29, 35, 33, 0.16);
+  border-radius: 999px;
+  background: transparent;
+  color: #45524c;
+  padding: 8px 14px;
+}
+
+.filtro.ativo {
+  background: #2c7563;
+  border-color: #2c7563;
+  color: white;
+}
+
+.resumo {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+  color: #6c7770;
+  font-size: 0.92rem;
+}
+
+.lista {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid rgba(29, 35, 33, 0.1);
+  border-radius: 16px;
+  background: #fffdf8;
+  padding: 13px 14px;
+}
+
+.item.concluida .texto {
+  color: #88938d;
+  text-decoration: line-through;
+}
+
+.check {
+  display: inline-flex;
+  flex: 0 0 auto;
+}
+
+/* Escondido visualmente, mas continua focável por teclado. */
+.check input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.check input:focus-visible + .caixa {
+  box-shadow: 0 0 0 3px rgba(44, 117, 99, 0.28);
+}
+
+.caixa {
+  width: 24px;
+  height: 24px;
+  border: 2px solid #2c7563;
+  border-radius: 8px;
+  display: inline-block;
+  position: relative;
+}
+
+.check input:checked + .caixa::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 7px;
+  height: 13px;
+  border-right: 3px solid #2c7563;
+  border-bottom: 3px solid #2c7563;
+  transform: rotate(42deg);
+}
+
+.texto { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+
+.badge {
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: #ffe1a8;
+  color: #7a4a00;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  text-transform: uppercase;
+}
+
+.acao,
+.edicao button:not([type="submit"]) {
+  border: 1px solid rgba(29, 35, 33, 0.14);
+  border-radius: 10px;
+  background: white;
+  color: #34413b;
+  padding: 8px 10px;
+}
+
+.acao.perigo { color: #a12d1d; }
+
+.edicao {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+
+.edicao input { flex: 1; }
+
+.vazio {
+  border: 1px dashed rgba(29, 35, 33, 0.22);
+  border-radius: 16px;
+  color: #6c7770;
+  margin: 18px 0 0;
+  padding: 28px;
+  text-align: center;
+}
+
+.limpar {
+  margin-top: 18px;
+  border: 0;
+  background: transparent;
+  color: #a12d1d;
+  font-weight: 750;
+  padding: 0;
+}
+
+footer {
+  color: #6c7770;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  padding: 22px 4px 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .app { padding-top: 36px; }
+  .formulario { grid-template-columns: 1fr; }
+  .item { flex-wrap: wrap; }
+  .edicao { flex-basis: 100%; }
+}
