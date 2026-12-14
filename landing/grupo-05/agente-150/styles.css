@@ -1,0 +1,23 @@
+:root {
+  --cor: #2c7563;
+  --fundo: #f7f5f0;
+  --texto: #1d2321;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--fundo); color: var(--texto); }
+.topo { display: flex; justify-content: space-between; align-items: center; padding: 16px 24px; }
+.topo nav a { margin-left: 16px; color: var(--texto); text-decoration: none; }
+.hero { max-width: 880px; margin: 0 auto; padding: 64px 24px; }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; }
+.formulario { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-top: 24px; }
+.formulario input { padding: 12px 14px; border: 1px solid #c9c4b8; border-radius: 10px; }
+.formulario button { padding: 12px 18px; border: 0; border-radius: 10px; background: var(--cor); color: #fff; cursor: pointer; }
+.grade, .precos { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 880px; margin: 0 auto; padding: 32px 24px; }
+.grade article, .plano { background: #fff; border-radius: 16px; padding: 20px; border: 1px solid #e3ded2; }
+.plano.destaque { border-color: var(--cor); box-shadow: 0 0 0 2px var(--cor); }
+.valor { font-size: 2rem; font-weight: 700; }
+.faq { max-width: 880px; margin: 0 auto; padding: 16px 24px 48px; }
+.faq details { background: #fff; border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+.rodape { text-align: center; padding: 24px; color: #6c7770; font-size: 0.9rem; }
+@media (max-width: 640px) { .topo nav { display: none; } .formulario { grid-template-columns: 1fr; } }
+/* fim LANDING-G05-A150 styles.css */
